@@ -1,5 +1,5 @@
 <h1 align="center">
-Learning ECG Image Representations via Dual Physiological-Aware Alignments (AAAI 2027)
+Learning ECG Image Representations via Dual Physiology-Aware Alignments (AAAI 2027)
 </h1>
 
 <div align="center" style="font-size: 2em;">
