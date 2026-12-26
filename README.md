@@ -16,6 +16,10 @@ Learning ECG Image Representations via Dual Physiology-Aware Alignments (AAAI 20
   <a href="https://huggingface.co/Manhph2211/ECG-Scan" style="display:inline-block;">
     <img src="https://img.shields.io/badge/Checkpoint-%F0%9F%A4%97%20Hugging%20Face-White?style=for-the-badge">
   </a>
+
+  <a href="https://manhph2211.github.io/ECG-Scan/" style="display:inline-block;">
+    <img src="https://img.shields.io/badge/Project-Page-green?style=for-the-badge">
+  </a>
 </div>
 
 
