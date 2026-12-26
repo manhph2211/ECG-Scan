@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2535">
+<meta name="description" content="ECG-Scan: a self-supervised framework that learns ECG image representations through dual physiology-aware alignment of images, raw signals, and clinical reports. AAAI 2027.">
+<meta property="og:title" content="ECG-Scan | AAAI 2027">
+<meta property="og:description" content="Learning ECG Image Representations via Dual Physiology-Aware Alignments.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manhph2211.github.io/ECG-Scan/">
+<meta property="og:image" content="https://manhph2211.github.io/ECG-Scan/assets/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://manhph2211.github.io/ECG-Scan/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>ECG-Scan | AAAI 2027</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+<div class="container nav"><a class="brand" href="#top" aria-label="ECG-Scan home"><span class="brand-mark" aria-hidden="true">∿</span> ECG<span>-Scan</span></a>
+<nav aria-label="Main navigation"><a href="#method">Method</a><a href="#results">Results</a><a href="#resources">Resources</a><a href="#citation">Cite</a></nav><a class="nav-link" href="https://github.com/manhph2211/ECG-Scan" target="_blank" rel="noopener">GitHub ↗</a></div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+<div class="container hero-inner">
+<div class="hero-content">
+<div class="eyebrow"><span class="dot"></span> AAAI 2027 · Main Technical Track</div>
+<h1>Learning ECG Image Representations via <span>Dual Physiology-Aware Alignments</span></h1>
+<p class="hero-description">A self-supervised framework that learns physiological and diagnostic knowledge from raw ECG signals and clinical reports, enabling image-only ECG analysis at inference.</p>
+<div class="authors"><span>Hung Manh Pham<sup>1,2</sup></span><span>Jialu Tang<sup>3</sup></span><span>Aaqib Saeed<sup>3*</sup></span><span>Dong Ma<sup>2*</sup></span><span>Bin Zhu<sup>1*</sup></span><span>Pan Zhou<sup>1*</sup></span></div>
+<p class="affiliation"><sup>1</sup> Singapore Management University &nbsp; <sup>2</sup> University of Cambridge &nbsp; <sup>3</sup> Eindhoven University of Technology<br><span>* Equal corresponding authors</span></p>
+<div class="actions"><a class="button primary" href="https://arxiv.org/abs/2604.01526" target="_blank" rel="noopener">Read the paper ↗</a><a class="button ghost" href="https://github.com/manhph2211/ECG-Scan" target="_blank" rel="noopener">Code ↗</a><a class="button ghost" href="https://huggingface.co/Manhph2211/ECG-Scan" target="_blank" rel="noopener">Checkpoint ↗</a><a class="button ghost" href="assets/poster.pdf" target="_blank" rel="noopener">Poster PDF ↗</a></div>
+</div>
+<div class="hero-visual"><div class="scan-paper"><img width="2000" height="947" src="assets/recapture.webp" alt="Examples of ECG printouts physically recaptured under different acquisition conditions"><div class="scan-caption"><span class="dot"></span> ECG images under real acquisition artifacts</div></div><p>Raw digital signals are often inaccessible. ECG-Scan learns from images directly, with signals and reports as privileged pretraining supervision.</p></div>
+</div>
+<div class="container stats">
+<div><strong>789,511</strong><span>pretraining triplets</span></div><div><strong>90.4<small>%</small></strong><span>average AUC · linear probing (100% labels)</span></div><div><strong>75.8<small>%</small></strong><span>average AUC · zero-shot</span></div><div><strong>74.5<small>%</small></strong><span>zero-shot AUC · real hospital printouts</span></div>
+</div>
+</section>
+<div class="institutions container" aria-label="Affiliated universities"><img width="826" height="349" src="assets/smu.png" alt="Singapore Management University"><img width="902" height="218" src="assets/cambridge.png" alt="University of Cambridge"><img width="900" height="220" src="assets/tue.png" alt="Eindhoven University of Technology"></div>
+<section class="section container" id="motivation"><div class="section-intro"><div><p class="eyebrow dark">Motivation</p><h2>What if the ECG signal is unavailable?</h2></div><p>Many ECGs remain accessible only as printed records, scans, or smartphone photographs. Image layouts may expose very short segments of each lead, and digitization can introduce errors. Our goal is clinically meaningful image representations without needing raw signals at inference.</p></div>
+<figure class="figure"><button class="image-button" data-image="assets/scenarios.webp" aria-label="Enlarge clinical scenarios"><img width="2200" height="603" loading="lazy" src="assets/scenarios.webp" alt="Three scenarios for ECG images: machine printout, smartphone capture, and remote clinical review"></button><figcaption>Common clinical workflows: (a) ECG acquisition and printing, (b) patient capture, and (c) remote consultation.</figcaption></figure></section>
+<section class="section method" id="method"><div class="container"><div class="section-intro"><div><p class="eyebrow dark">Method</p><h2>Two alignments, one cardiac state</h2></div><p>During pretraining, ECG-Scan combines an adaptable image encoder with frozen signal and text encoders. It learns both the joint geometry of these representations and the physiological relationships among ECG leads.</p></div>
+<figure class="figure architecture"><button class="image-button" data-image="assets/overview.webp" aria-label="Enlarge ECG-Scan framework diagram"><img width="3200" height="1013" loading="lazy" src="assets/overview.webp" alt="ECG-Scan pipeline: triplet representations are aligned in latent space, and reconstructed signals are regularized by soft lead consistency"></button><figcaption>ECG-Scan framework. Signals and reports provide complementary supervision during training; downstream tasks use the image encoder.</figcaption></figure>
+<div class="feature-grid">
+<article class="feature"><span class="feature-label">LATENT SPACE</span><h3>Gramian-based contrastive alignment</h3><p>Image–text contrastive learning provides discriminative supervision for zero-shot classification. A Gramian volume objective jointly regularizes image, signal, and report embeddings from the same cardiac state.</p><div class="formula" aria-label="Gramian volume equals square root of absolute determinant of G">V = √|det(G)|</div><p class="note">The objective uses in-batch mismatches as negatives; matched triplets are encouraged to span smaller volumes.</p></article>
+<article class="feature"><span class="feature-label">TIME-SERIES SPACE</span><h3>Soft-lead consistency alignment</h3><p>A transformer decoder reconstructs the original 12-lead signal. Soft constraints based on Einthoven's law and Goldberger's equations refine limb leads and regularize reconstruction without imposing brittle hard constraints.</p><div class="formula">II = I + III</div><p class="note">The model preserves morphology and inter-lead structure by combining reconstruction MSE and physiological regularization.</p></article>
+</div><div class="training"><strong>Pretraining:</strong> 789,511 MIMIC-IV-ECG image–signal–report triplets, on-the-fly ECG image augmentation, CLIP image encoder adapted with LoRA, frozen D-BETA signal encoder and frozen MedCPT text encoder.</div>
+<details class="augmentation"><summary>See the limb-lead relationships</summary><p class="note">Einthoven's law and Goldberger's equations, which define the soft-lead constraints.</p><button class="image-button leads" data-image="assets/leads.webp" aria-label="Enlarge limb-lead diagram"><img width="1500" height="879" loading="lazy" src="assets/leads.webp" alt="ECG lead directions around the heart, with Einthoven's law and Goldberger's equations"></button></details>
+<details class="augmentation"><summary>Explore ECG image augmentations</summary><p class="note">Examples from the paper: varied lighting, wrinkles, perspective, grids and image backgrounds.</p><div class="augmentation-grid"><figure><button class="image-button" data-image="assets/augmentations-a.webp" aria-label="Enlarge augmentation examples A"><img width="2100" height="546" loading="lazy" src="assets/augmentations-a.webp" alt="ECG image examples with varied texture, wrinkles and orientation"></button></figure><figure><button class="image-button" data-image="assets/augmentations-b.webp" aria-label="Enlarge augmentation examples B"><img width="2100" height="545" loading="lazy" src="assets/augmentations-b.webp" alt="ECG image examples with varied grid colors and illumination"></button></figure></div></details>
+</div></section>
+<section class="section container" id="results"><div class="section-intro"><div><p class="eyebrow dark">Evaluation</p><h2>Image-based learning closes the gap</h2></div><p>Macro-averaged AUC across PTB-XL (four label sets), CPSC2018 and CSN. Signal models are useful references, but ECG-Scan requires only an image at inference.</p></div>
+<div class="results-grid">
+<article class="result-panel"><div class="panel-top"><div><h3>Linear probing</h3><p class="note">Average AUC (%) across six benchmark tasks</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Input</th><th>1%</th><th>10%</th><th>100%</th></tr></thead><tbody><tr><td>CLIP</td><td>Image</td><td>59.6</td><td>68.7</td><td>81.4</td></tr><tr><td>nnU-Net + D-BETA</td><td>Image</td><td>70.5</td><td>79.2</td><td>86.5</td></tr><tr><td>Open-Digitizer + D-BETA</td><td>Image</td><td>71.6</td><td>81.5</td><td>86.6</td></tr><tr><td>D-BETA</td><td>Signal</td><td>82.2</td><td>88.3</td><td>91.6</td></tr><tr class="ours"><td>ECG-Scan</td><td>Image</td><td>71.9</td><td>84.5</td><td>90.4</td></tr></tbody></table></div>
+<p class="takeaway">+3.8 AUC points vs. Open-Digitizer + D-BETA with 100% labels.</p></article>
+<article class="result-panel"><div class="panel-top"><div><h3>Zero-shot classification</h3><p class="note">Average AUC (%) across six benchmark tasks</p></div></div>
+<div class="bars" aria-label="Zero shot AUC comparison"><div class="bar-row"><span>DIP + D-BETA</span><div class="bar-track"><i style="--value:63.2%"></i></div><b>63.2</b></div><div class="bar-row"><span>nnU-Net + D-BETA</span><div class="bar-track"><i style="--value:66.5%"></i></div><b>66.5</b></div><div class="bar-row"><span>Open-Digitizer + D-BETA</span><div class="bar-track"><i style="--value:68.6%"></i></div><b>68.6</b></div><div class="bar-row highlight"><span>ECG-Scan</span><div class="bar-track"><i style="--value:75.8%"></i></div><b>75.8</b></div></div>
+<p class="takeaway">+7.2 AUC points vs. the strongest evaluated image-to-signal zero-shot baseline. MELP (signal) reaches 79.0%.</p></article>
+</div>
+<div class="robustness">
+<div class="robust-visual"><figure><button class="image-button" data-image="assets/recapture.webp" aria-label="Enlarge recaptured ECG examples"><img width="2000" height="947" loading="lazy" src="assets/recapture.webp" alt="Photographs and scans of ECG printouts showing illumination and geometric distortion"></button><figcaption>Physically recaptured ECGs from the evaluation.</figcaption></figure></div><article><p class="eyebrow dark">Real acquisition</p><h3>74.5% zero-shot AUC on independent hospital printouts</h3><p>On an independent real hospital ECG dataset (Khan et al., 2021), ECG-Scan outperforms CLIP and Open-Digitizer + D-BETA.</p><div class="bars"><div class="bar-row"><span>CLIP</span><div class="bar-track"><i style="--value:51.8%"></i></div><b>51.8</b></div><div class="bar-row"><span>Open-Digitizer + D-BETA</span><div class="bar-track"><i style="--value:47.4%"></i></div><b>47.4</b></div><div class="bar-row highlight"><span>ECG-Scan</span><div class="bar-track"><i style="--value:74.5%"></i></div><b>74.5</b></div></div><p class="note">Controlled print-and-recapture tests yielded zero-shot drops of 2.1 and 3.7 AUC points on PTB-XL-Form and CPSC2018, respectively.</p></article></div>
+<div class="results-grid supplemental">
+<article class="result-panel"><h3>Cross-domain zero-shot</h3><p class="note">Mean AUC (%) over six source–target transfers</p><div class="bars"><div class="bar-row"><span>ST-MEM (signal; supervised)</span><div class="bar-track"><i style="--value:72.63%"></i></div><b>72.63</b></div><div class="bar-row"><span>MELP (signal; zero-shot)</span><div class="bar-track"><i style="--value:79.58%"></i></div><b>79.58</b></div><div class="bar-row highlight"><span>ECG-Scan (image; zero-shot)</span><div class="bar-track"><i style="--value:80.05%"></i></div><b>80.05</b></div></div></article>
+<article class="result-panel"><h3>Why both alignments matter</h3><p class="note">Average AUC (%) across six tasks</p><div class="table-wrap"><table><thead><tr><th>Training objective</th><th>Zero-shot</th><th>Linear (1%)</th></tr></thead><tbody><tr><td>Image–text contrastive</td><td>73.62</td><td>68.35</td></tr><tr><td>+ Gramian alignment</td><td>75.11</td><td>69.76</td></tr><tr class="ours"><td>+ Soft-lead consistency</td><td>75.83</td><td>71.92</td></tr></tbody></table></div></article></div>
+<article class="result-panel code-test"><div><h3>In the range of human readers</h3><p class="note">Zero-shot AUC (%) on CODE-test, six diagnoses</p><p class="takeaway">ECG-Scan reaches 94.78% AUC (95% CI 92.81–96.67) without fine-tuning.</p><p class="note">Reader results are the reported ones from Ribeiro et al. (2020). Confidence intervals overlap, so this indicates comparable performance, not superiority, and is not a controlled clinical study.</p></div><div class="bars"><div class="bar-row"><span>Emergency residents</span><div class="bar-track"><i style="--value:90.52%"></i></div><b>90.52</b></div><div class="bar-row"><span>Cardiology residents</span><div class="bar-track"><i style="--value:92.07%"></i></div><b>92.07</b></div><div class="bar-row"><span>Medical students</span><div class="bar-track"><i style="--value:93.61%"></i></div><b>93.61</b></div><div class="bar-row"><span>Open-Digitizer + D-BETA (image)</span><div class="bar-track"><i style="--value:94.04%"></i></div><b>94.04</b></div><div class="bar-row highlight"><span>ECG-Scan (image)</span><div class="bar-track"><i style="--value:94.78%"></i></div><b>94.78</b></div><div class="bar-row"><span>D-BETA (signal)</span><div class="bar-track"><i style="--value:96.79%"></i></div><b>96.79</b></div></div></article>
+<div class="embedding"><div class="section-intro compact"><div><h3>Learned representation space</h3><p class="note">t-SNE of seven single-label classes, CSN test set (qualitative).</p></div><p>From images alone, ECG-Scan shows class structure comparable to signal-based encoders. Colors indicate diagnosis classes.</p></div><div class="tsne-grid"><figure><button class="image-button" data-image="assets/tsne-stmem.webp" aria-label="Enlarge ST-MEM t-SNE"><img width="700" height="600" loading="lazy" src="assets/tsne-stmem.webp" alt="ST-MEM t-SNE embeddings"></button><figcaption>ST-MEM · signal</figcaption></figure><figure><button class="image-button" data-image="assets/tsne-melp.webp" aria-label="Enlarge MELP t-SNE"><img width="700" height="600" loading="lazy" src="assets/tsne-melp.webp" alt="MELP t-SNE embeddings"></button><figcaption>MELP · signal</figcaption></figure><figure><button class="image-button" data-image="assets/tsne-dbeta.webp" aria-label="Enlarge D-BETA t-SNE"><img width="700" height="600" loading="lazy" src="assets/tsne-dbeta.webp" alt="D-BETA t-SNE embeddings"></button><figcaption>D-BETA · signal</figcaption></figure><figure class="ours-figure"><button class="image-button" data-image="assets/tsne-ecgscan.webp" aria-label="Enlarge ECG-Scan t-SNE"><img width="700" height="600" loading="lazy" src="assets/tsne-ecgscan.webp" alt="ECG-Scan t-SNE embeddings"></button><figcaption>ECG-Scan · image</figcaption></figure></div></div>
+<p class="limitations"><strong>Limitations.</strong> Large-scale pretraining uses synthetically rendered ECG images. Real-printout and recapture results support transfer to the evaluated settings, but broader validation across heterogeneous clinical archives and acquisition conditions is required. Research use only.</p>
+</section>
+<section class="section resources" id="resources"><div class="container"><div class="section-intro"><div><p class="eyebrow light">Open research</p><h2>Try ECG-Scan</h2></div><p>Download the checkpoint, extract image embeddings, and build on them for your own ECG image tasks.</p></div><div class="resource-links"><a href="https://arxiv.org/abs/2604.01526" target="_blank" rel="noopener"><span>Paper</span><strong>arXiv:2604.01526 ↗</strong></a><a href="https://github.com/manhph2211/ECG-Scan" target="_blank" rel="noopener"><span>Source code</span><strong>GitHub ↗</strong></a><a href="https://huggingface.co/Manhph2211/ECG-Scan" target="_blank" rel="noopener"><span>Pretrained model</span><strong>Hugging Face ↗</strong></a></div>
+<div class="code-grid"><div class="code-block"><div class="code-header"><span>Quickstart · Python</span><button class="copy" data-copy="quickstart">Copy</button></div><pre><code id="quickstart">from transformers import AutoModel, CLIPImageProcessor
+from PIL import Image
+import torch
+
+model = AutoModel.from_pretrained(
+    "Manhph2211/ECG-Scan", trust_remote_code=True
+)
+model.eval()
+processor = CLIPImageProcessor.from_pretrained(
+    "openai/clip-vit-large-patch14-336"
+)
+img = Image.open("ecg.png").convert("RGB")
+pixel_values = processor(
+    images=img, return_tensors="pt"
+)["pixel_values"]
+
+with torch.no_grad():
+    embeddings = model(pixel_values).embeddings</code></pre></div><div class="code-block" id="citation"><div class="code-header"><span>Citation · BibTeX (arXiv)</span><button class="copy" data-copy="bibtex">Copy</button></div><pre><code id="bibtex">@article{pham2026learning,
+  title={Learning ECG Image Representations via Dual Physiology-Aware Alignments},
+  author={Pham, Hung Manh and Tang, Jialu and Saeed, Aaqib and Ma, Dong and Zhu, Bin and Zhou, Pan},
+  journal={arXiv preprint arXiv:2604.01526},
+  year={2026}
+}</code></pre></div></div><p class="note light-note">The checkpoint uses custom model code. Review the repository before enabling <code>trust_remote_code=True</code>.</p></div></section>
+</main>
+<footer><div class="container footer-inner"><div><strong>ECG-Scan</strong><p>AAAI 2027 · Montréal, Canada</p></div><a href="mailto:hm.pham.2023@phdcs.smu.edu.sg">Contact first author ↗</a></div></footer>
+<dialog id="lightbox" aria-label="Expanded research figure"><button id="close-lightbox" aria-label="Close expanded figure">×</button><img id="lightbox-image" alt=""></dialog>
+<div role="status" id="copy-status" class="sr-only" aria-live="polite"></div>
+</body>
+</html>
