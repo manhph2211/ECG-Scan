@@ -83,9 +83,9 @@ figcaption { margin-top: 12px; }
 .pics { align-items: end; }
 .pics figure { margin: 0; }
 .pair { display: grid; gap: 8px; }
-.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.four figure { margin: 0; }
-.four figcaption { margin-top: 6px; text-align: center; color: var(--text); }
+.six { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.six figure { margin: 0; }
+.six figcaption { margin-top: 6px; text-align: center; color: var(--text); }
 
 /* Charts */
 .bars { display: grid; gap: 12px; }
@@ -115,16 +115,15 @@ details .tbl { margin-top: 14px; }
 .real { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 60px; padding: 36px; background: var(--tint); }
 .real figure { margin: 0; }
 
-/* Citation and footer */
-.cite { min-width: 0; }
+/* Citation */
 .code { position: relative; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--red); }
 .copy { position: absolute; top: 12px; right: 12px; padding: 3px 14px; font: inherit; font-size: 15px; font-weight: 600; color: var(--navy); background: #fff; border: 1.5px solid var(--navy); border-radius: 4px; cursor: pointer; }
 .copy:hover { background: var(--tint); }
-pre { margin: 0; padding: 20px 96px 20px 22px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.65; }
+#citation .code { margin-top: 28px; }
+pre { margin: 0; padding: 20px 96px 20px 22px; white-space: pre; overflow-x: auto; font-size: 14px; line-height: 1.65; }
+.note { margin: 18px 0 0; }
 code { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; }
-footer { padding: 24px 0; background: var(--navy); color: #dfe4f0; font-size: 16px; }
-footer a { color: #fff; }
-.nav :focus-visible, footer :focus-visible { outline-color: #fff; }
+.nav :focus-visible { outline-color: #fff; }
 
 dialog { width: min(95vw, 1500px); max-width: none; max-height: 95vh; padding: 44px 18px 18px; border: 0; }
 dialog::backdrop { background: rgba(16, 26, 57, .85); }
@@ -150,7 +149,7 @@ dialog img { margin: auto; max-height: 82vh; object-fit: contain; }
   .bar { grid-template-columns: 132px 1fr 44px; gap: 8px; font-size: 15px; }
   .sheet { padding: 8px; }
   .real { padding: 20px 16px; }
-  .four { grid-template-columns: 1fr 1fr; }
+  .six { grid-template-columns: repeat(3, 1fr); }
   table { font-size: 14px; }
   th, td { padding: 6px 4px; }
   th:first-child, td:first-child { white-space: normal; min-width: 104px; }
